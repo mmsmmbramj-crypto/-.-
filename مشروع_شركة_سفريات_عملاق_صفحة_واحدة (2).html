@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>شركة الآفاق العالمية للسفريات والسياحة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,Arial}
+body{background:#eef1f5;color:#333;line-height:1.9;transition:.3s}
+.dark{background:#0f0f0f;color:#eee}
+header{background:linear-gradient(to left,#0b3c5d,#1d2731);color:#fff;padding:28px;position:sticky;top:0;z-index:100}
+header h1{text-align:center;font-size:36px}
+header p{text-align:center;margin-top:6px;font-size:15px}
+nav{text-align:center;margin-top:14px}
+nav a{color:#fff;margin:0 12px;text-decoration:none;font-weight:bold;font-size:15px}
+nav a:hover{color:#ffd700}
+.toggle{position:fixed;top:18px;left:18px;background:#ffd700;padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:bold;z-index:999}
+.hero{min-height:520px;background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center}
+.hero .box{background:rgba(0,0,0,.65);padding:40px;border-radius:22px;max-width:520px}
+.hero h2{font-size:44px;margin-bottom:12px}
+.hero p{margin-bottom:18px}
+.hero button{padding:15px 32px;font-size:20px;border:none;border-radius:12px;background:#ffd700;cursor:pointer}
+section{padding:80px 20px}
+.container{max-width:1250px;margin:auto}
+h2{text-align:center;margin-bottom:30px;color:#0b3c5d}
+.dark h2{color:#ffd700}
+.cards,.packages,.stats,.reviews,.offers,.news,.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
+.card,.package,.stat,.review,.offer,.news-item,.video-item{background:#fff;padding:26px;border-radius:20px;box-shadow:0 8px 22px rgba(0,0,0,.14);text-align:center;transition:.35s}
+.card:hover,.package:hover,.offer:hover,.review:hover,.news-item:hover,.video-item:hover{transform:translateY(-10px)}
+.dark .card,.dark .package,.dark .stat,.dark .review,.dark .offer,.dark .news-item,.dark .video-item{background:#1b1b1b}
+.package img,.offer img,.news-item img,.video-item iframe,.video-item img{width:100%;height:180px;object-fit:cover;border-radius:16px}
+.package h3,.offer h3,.news-item h3,.review h3,.video-item h3{margin:10px 0}
+.package button,.offer button,.card button,.news-item button,.video-item button{margin-top:12px;padding:13px;width:100%;border:none;border-radius:12px;background:#0b3c5d;color:#fff;font-size:16px;cursor:pointer}
+.package button:hover,.offer button:hover,.card button:hover,.news-item button:hover,.video-item button:hover{background:#09405a}
+.stat span{display:block;font-size:40px;color:#ffd700;margin-bottom:6px}
+form{background:#fff;padding:34px;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:680px;margin:auto}
+.dark form{background:#1b1b1b}
+form input,form select,form textarea,form button{width:100%;padding:15px;margin:10px 0;border-radius:12px;border:1px solid #ccc;font-size:15px}
+form button{background:#0b3c5d;color:#fff;font-size:18px;border:none;cursor:pointer}
+.admin{background:#1d2731;color:#fff;padding:26px;border-radius:22px;overflow-x:auto}
+.admin table{width:100%;border-collapse:collapse;margin-top:12px}
+.admin th,.admin td{border:1px solid #555;padding:10px;text-align:center;font-size:14px}
+iframe{width:100%;height:380px;border:0;border-radius:22px}
+footer{background:#1d2731;color:#fff;text-align:center;padding:24px}
+.alert{margin-top:12px;font-weight:bold;color:#0b3c5d}
+.dark .alert{color:#ffd700}
+.rating{color:#ffd700;margin-bottom:6px}
+.filter-buttons{display:flex;justify-content:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.filter-buttons button{padding:10px 20px;border:none;border-radius:12px;background:#0b3c5d;color:#fff;cursor:pointer;font-weight:bold;transition:.3s}
+.filter-buttons button:hover{background:#09405a}
+.filter-buttons button.active{background:#ffd700;color:#0b3c5d}
+.dark .filter-buttons button{background:#1b1b1b;color:#ffd700}
+.dark .filter-buttons button:hover{background:#333}
+.dark .filter-buttons button.active{background:#ffd700;color:#1d2731}
+</style>
+</head>
+<body>
+
+<div class="toggle" onclick="toggleMode()">الوضع الليلي</div>
+
+<header>
+<h1>شركة الآفاق العالمية للسفريات والسياحة</h1>
+<p>نرافقك من التخطيط حتى العودة بأمان</p>
+<nav>
+<a href="#services">الخدمات</a>
+<a href="#packages">الباقات</a>
+<a href="#offers">عروض اليوم</a>
+<a href="#news">أخبارنا</a>
+<a href="#stats">لماذا نحن</a>
+<a href="#reviews">آراء العملاء</a>
+<a href="#booking">الحجز</a>
+<a href="#admin">الإدارة</a>
+<a href="#contact">اتصل بنا</a>
+<a href="#map">الموقع</a>
+<a href="#videos">معرض الوسائط</a>
+</nav>
+</header>
+
+<div class="hero">
+<div class="box">
+<h2>رحلتك المثالية تبدأ هنا</h2>
+<p>أفضل العروض – دعم كامل – أسعار واضحة</p>
+<button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">احجز الآن</button>
+</div>
+</div>
+
+<!-- خدمات الشركة -->
+<section id="services"><div class="container"><h2>خدماتنا</h2><div class="cards" id="servicesContainer"></div></div></section>
+
+<!-- عروض اليوم -->
+<section id="offers"><div class="container"><h2>عروض اليوم</h2><div class="offers" id="offersContainer"></div></div></section>
+
+<!-- الأخبار -->
+<section id="news"><div class="container"><h2>أحدث الأخبار</h2><div class="news" id="newsContainer"></div></div></section>
+
+<!-- الباقات السياحية -->
+<section id="packages"><div class="container"><h2>الباقات السياحية</h2><div class="packages" id="packagesContainer"></div></div></section>
+
+<!-- لماذا نحن -->
+<section id="stats"><div class="container"><h2>لماذا تختارنا؟</h2><div class="stats">
+<div class="stat"><span>+15</span>سنوات خبرة</div>
+<div class="stat"><span>+10000</span>عميل سعيد</div>
+<div class="stat"><span>24/7</span>دعم متواصل</div>
+</div></div></section>
+
+<!-- آراء العملاء -->
+<section id="reviews"><div class="container"><h2>آراء العملاء</h2><div class="reviews" id="reviewsContainer"></div></div></section>
+
+<!-- نموذج الحجز -->
+<section id="booking"><div class="container"><h2>نموذج الحجز</h2>
+<form onsubmit="saveBooking();return false;">
+<input id="name" placeholder="الاسم الكامل" required>
+<input id="phone" placeholder="رقم الهاتف" required>
+<select id="serviceType" onchange="updatePrice()" required>
+<option value="">اختر نوع الخدمة</option>
+<option value="flight" data-multiplier="1.2">طيران</option>
+<option value="hotel" data-multiplier="1.0">فندق</option>
+<option value="tour" data-multiplier="1.5">برنامج سياحي</option>
+</select>
+<select id="dest" onchange="updatePrice()" required><option value="">اختر الوجهة</option></select>
+<input id="persons" type="number" value="1" min="1" onchange="updatePrice()">
+<input id="price" placeholder="السعر الإجمالي" readonly>
+<button>تأكيد الحجز وإرسال واتساب</button>
+<p id="result" class="alert"></p>
+</form></section>
+
+<!-- لوحة الإدارة -->
+<section id="admin"><div class="container"><h2>لوحة الإدارة</h2>
+<div class="admin">
+<p>إجمالي الحجوزات: <span id="count"></span></p>
+<table id="adminTable"><tr><th>#</th><th>الاسم</th><th>الهاتف</th><th>الخدمة</th><th>الوجهة</th><th>السعر</th><th>واتساب</th><th>حذف</th></tr></table>
+</div></div></section>
+
+<!-- اتصل بنا -->
+<section id="contact"><div class="container"><h2>اتصل بنا</h2>
+<form onsubmit="alert('تم إرسال رسالتك!');return false;">
+<input placeholder="الاسم الكامل" required>
+<input placeholder="البريد الإلكتروني" type="email" required>
+<textarea placeholder="رسالتك" required></textarea>
+<button>إرسال</button>
+</form></div></section>
+
+<!-- الموقع -->
+<section id="map"><div class="container"><h2>موقعنا</h2>
+<iframe src="https://www.google.com/maps?q=صنعاء&output=embed"></iframe>
+</div></section>
+
+<!-- معرض الفيديوهات والصور -->
+<section id="videos">
+  <div class="container">
+    <h2>معرض الوسائط</h2>
+    <div class="filter-buttons" id="filterButtons"></div>
+    <div class="videos" id="videosContainer"></div>
+  </div>
+</section>
+
+<footer>© 2026 شركة الآفاق العالمية للسفريات والسياحة</footer>
+
+<script>
+// بيانات
+let pricePer=0;
+let bookings=JSON.parse(localStorage.getItem('bookings')||'[]');
+
+// خدمات الشركة
+const services=[
+{icon:"✈",title:"تذاكر طيران عالمية",desc:"احجز رحلاتك إلى أي وجهة حول العالم بسهولة وسرعة.",link:"#booking"},
+{icon:"🏨",title:"حجز فنادق موثوقة",desc:"أفضل الفنادق مع أسعار تنافسية وخدمة متميزة.",link:"#booking"},
+{icon:"🧳",title:"برامج سياحية متكاملة",desc:"استمتع بجولات سياحية منظمة تشمل جميع الأنشطة.",link:"#booking"},
+{icon:"🛂",title:"استخراج التأشيرات",desc:"نسهّل لك الحصول على التأشيرات بسرعة وبدون تعقيدات.",link:"#booking"},
+{icon:"🚗",title:"تأجير سيارات",desc:"سيارات مريحة وبأسعار مناسبة أثناء رحلتك.",link:"#booking"},
+{icon:"🛳️",title:"رحلات بحرية",desc:"جولات بحرية ممتعة ومميزة لجميع أفراد العائلة.",link:"#booking"}
+];
+
+// 25 دولة وباقات سياحية
+const packages=[
+{name:"مصر",days:5,stars:"3-5 نجوم",price:800,img:"https://images.unsplash.com/photo-1505761671935-60b3a7427bad"},
+{name:"المغرب",days:7,stars:"4 نجوم",price:1200,img:"https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1"},
+{name:"الإمارات",days:4,stars:"5 نجوم",price:1500,img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e"},
+{name:"السعودية",days:3,stars:"5 نجوم",price:1300,img:"https://images.unsplash.com/photo-1506744038136-46273834b3fb"},
+{name:"تركيا",days:6,stars:"4 نجوم",price:1100,img:"https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba"},
+{name:"فرنسا",days:8,stars:"5 نجوم",price:2000,img:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34"},
+{name:"إيطاليا",days:7,stars:"5 نجوم",price:1900,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d"},
+{name:"اليابان",days:9,stars:"5 نجوم",price:2500,img:"https://images.unsplash.com/photo-1549692520-acc6669e2f0c"},
+{name:"ألمانيا",days:6,stars:"4-5 نجوم",price:2100,img:"https://images.unsplash.com/photo-1549144511-f099e773c147"},
+{name:"إسبانيا",days:7,stars:"4-5 نجوم",price:1800,img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e"},
+{name:"الولايات المتحدة",days:10,stars:"5 نجوم",price:3000,img:"https://images.unsplash.com/photo-1494526585095-c41746248156"},
+{name:"كندا",days:9,stars:"5 نجوم",price:2800,img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e"},
+{name:"أستراليا",days:8,stars:"5 نجوم",price:2700,img:"https://images.unsplash.com/photo-1505761671935-60b3a7427bad"},
+{name:"البرازيل",days:7,stars:"4-5 نجوم",price:2200,img:"https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1"},
+{name:"الأرجنتين",days:7,stars:"4-5 نجوم",price:2100,img:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34"},
+{name:"الهند",days:6,stars:"4 نجوم",price:1600,img:"https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba"},
+{name:"الصين",days:8,stars:"5 نجوم",price:2400,img:"https://images.unsplash.com/photo-1506744038136-46273834b3fb"},
+{name:"روسيا",days:9,stars:"5 نجوم",price:2500,img:"https://images.unsplash.com/photo-1505761671935-60b3a7427bad"},
+{name:"اليونان",days:6,stars:"4-5 نجوم",price:2000,img:"https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1"},
+{name:"سويسرا",days:5,stars:"5 نجوم",price:2300,img:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34"},
+{name:"المكسيك",days:7,stars:"4-5 نجوم",price:2100,img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e"},
+{name:"تايلاند",days:8,stars:"5 نجوم",price:2200,img:"https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba"},
+{name:"كوريا الجنوبية",days:7,stars:"5 نجوم",price:2300,img:"https://images.unsplash.com/photo-1506744038136-46273834b3fb"},
+{name:"نيوزيلندا",days:9,stars:"5 نجوم",price:2600,img:"https://images.unsplash.com/photo-1505761671935-60b3a7427bad"}
+];
+
+// باقي البيانات (عروض، أخبار، آراء، فيديوهات) نكملها في الرسالة التالية بسبب الحد الأقصى
+// توليد الأقسام في الصفحة
+const servicesContainer=document.getElementById('servicesContainer');
+services.forEach(s=>{
+  const div=document.createElement('div'); div.className='card';
+  div.innerHTML=`<h3>${s.icon} ${s.title}</h3><p>${s.desc}</p><button onclick="location.href='${s.link}'">احجز الآن</button>`;
+  servicesContainer.appendChild(div);
+});
+
+// توليد الباقات والوجهات في نموذج الحجز
+const packagesContainer=document.getElementById('packagesContainer');
+const destSelect=document.getElementById('dest');
+packages.forEach(p=>{
+  const div=document.createElement('div'); div.className='package';
+  div.innerHTML=`<img src="${p.img}"><h3>${p.name}</h3><p>${p.days} أيام – ${p.stars}</p><strong>${p.price} $</strong><button onclick="selectDest('${p.name}',${p.price})">احجز</button>`;
+  packagesContainer.appendChild(div);
+
+  const option=document.createElement('option');
+  option.value=p.name; option.dataset.price=p.price; option.textContent=p.name;
+  destSelect.appendChild(option);
+});
+
+// عروض اليوم
+const offers=[
+{title:"خصم 20% على مصر",desc:"استمتع بعرض اليوم!",img:"https://images.unsplash.com/photo-1505761671935-60b3a7427bad",end:"2026-01-05"},
+{title:"خصم 15% على المغرب",desc:"استفد قبل انتهاء اليوم!",img:"https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1",end:"2026-01-03"}
+];
+const offersContainer=document.getElementById('offersContainer');
+offers.forEach(o=>{
+  const div=document.createElement('div'); div.className='offer';
+  const now=new Date(); const end=new Date(o.end);
+  let status=now>end?"انتهى العرض":"متاح الآن";
+  div.innerHTML=`<img src="${o.img}"><h3>${o.title}</h3><p>${o.desc}</p><p><strong>${status}</strong></p>`;
+  offersContainer.appendChild(div);
+});
+
+// الأخبار
+const news=[
+{title:"افتتاح فرع جديد في دبي",img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e",desc:"تم افتتاح فرع الشركة الجديد في دبي."},
+{title:"تحديث الباقات الشتوية",img:"https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1",desc:"استمتع بالباقات الشتوية مع خصومات مميزة."}
+];
+const newsContainer=document.getElementById('newsContainer');
+news.forEach(n=>{
+  const div=document.createElement('div'); div.className='news-item';
+  div.innerHTML=`<img src="${n.img}"><h3>${n.title}</h3><p>${n.desc}</p>`;
+  newsContainer.appendChild(div);
+});
+
+// آراء العملاء
+const reviews=[
+{name:"أحمد",text:"أفضل خدمة سياحية تعاملت معها!",stars:5},
+{name:"ليلى",text:"رحلة ممتعة وسعر ممتاز.",stars:4},
+{name:"سلمان",text:"أنصح الجميع بالتعامل مع الشركة.",stars:5}
+];
+const reviewsContainer=document.getElementById('reviewsContainer');
+reviews.forEach(r=>{
+  const div=document.createElement('div'); div.className='review';
+  div.innerHTML=`<h3>${r.name}</h3><p>${r.text}</p><p class="rating">${'★'.repeat(r.stars)}</p>`;
+  reviewsContainer.appendChild(div);
+});
+
+// معرض الفيديوهات والصور لجميع الدول
+const videos=[
+  {title:"مصر",type:"image",src:"https://images.unsplash.com/photo-1505761671935-60b3a7427bad",tag:"مصر"},
+  {title:"المغرب",type:"image",src:"https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1",tag:"المغرب"},
+  {title:"الإمارات",type:"image",src:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e",tag:"الإمارات"},
+  {title:"تركيا",type:"image",src:"https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba",tag:"تركيا"},
+  {title:"فرنسا",type:"image",src:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34",tag:"فرنسا"},
+  {title:"إيطاليا",type:"image",src:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",tag:"إيطاليا"},
+  {title:"اليابان",type:"image",src:"https://images.unsplash.com/photo-1549692520-acc6669e2f0c",tag:"اليابان"},
+  {title:"ألمانيا",type:"image",src:"https://images.unsplash.com/photo-1549144511-f099e773c147",tag:"ألمانيا"},
+  {title:"الولايات المتحدة",type:"image",src:"https://images.unsplash.com/photo-1494526585095-c41746248156",tag:"الولايات المتحدة"},
+  {title:"كندا",type:"image",src:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e",tag:"كندا"},
+  {title:"أستراليا",type:"image",src:"https://images.unsplash.com/photo-1505761671935-60b3a7427bad",tag:"أستراليا"},
+  {title:"البرازيل",type:"image",src:"https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1",tag:"البرازيل"},
+  {title:"الهند",type:"image",src:"https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba",tag:"الهند"}
+];
+
+// توليد أزرار الفلترة تلقائيًا
+const filterButtonsContainer=document.getElementById('filterButtons');
+let tags=["الكل"];
+videos.forEach(v=>{if(!tags.includes(v.tag)) tags.push(v.tag);});
+tags.forEach(tag=>{
+  const btn=document.createElement('button'); btn.dataset.tag=tag;
+  btn.textContent=tag; if(tag==="الكل") btn.classList.add('active');
+  btn.addEventListener('click',()=>filterVideos(tag,btn));
+  filterButtonsContainer.appendChild(btn);
+});
+
+// عرض الفيديوهات/الصور
+const videosContainer=document.getElementById('videosContainer');
+function renderVideos(list){
+  videosContainer.innerHTML='';
+  list.forEach(v=>{
+    const div=document.createElement('div'); div.className='video-item';
+    if(v.type==='video'){div.innerHTML=`<iframe src="${v.src}" allowfullscreen></iframe><h3>${v.title}</h3>`;}
+    else{div.innerHTML=`<img src="${v.src}"><h3>${v.title}</h3>`;}
+    videosContainer.appendChild(div);
+  });
+}
+function filterVideos(tag,btn){
+  document.querySelectorAll('#filterButtons button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(tag==="الكل"){renderVideos(videos);}else{renderVideos(videos.filter(v=>v.tag===tag));}
+}
+renderVideos(videos);
+
+// وظائف الحجز
+function toggleMode(){document.body.classList.toggle('dark');}
+function selectDest(d,p){dest.value=d;pricePer=p;updatePrice();document.getElementById('booking').scrollIntoView({behavior:'smooth'});}
+function updatePrice(){
+  const sel=document.getElementById('serviceType').selectedOptions[0];
+  const multiplier=sel?parseFloat(sel.dataset.multiplier):1;
+  price.value=(pricePer*persons.value*multiplier)+' $';
+}
+function saveBooking(){
+  let b={name:name.value,phone:phone.value,service:serviceType.value,dest:dest.value,price:price.value};
+  bookings.push(b); localStorage.setItem('bookings',JSON.stringify(bookings));
+  renderAdmin();
+  let msg=`حجز جديد%0Aالاسم: ${b.name}%0Aالخدمة: ${b.service}%0Aالوجهة: ${b.dest}%0Aالسعر: ${b.price}`;
+  window.open(`https://wa.me/967${b.phone}?text=${msg}`,'_blank');
+  document.getElementById('result').innerText='تم تأكيد الحجز بنجاح';
+  name.value=''; phone.value=''; serviceType.value=''; dest.value=''; persons.value=1; price.value='';
+}
+
+// لوحة الإدارة
+function renderAdmin(){
+  const table=document.getElementById('adminTable');
+  table.innerHTML='<tr><th>#</th><th>الاسم</th><th>الهاتف</th><th>الخدمة</th><th>الوجهة</th><th>السعر</th><th>واتساب</th><th>حذف</th></tr>';
+  bookings.forEach((b,i)=>{
+    let r=table.insertRow();
+    r.insertCell(0).innerText=i+1; r.insertCell(1).innerText=b.name; r.insertCell(2).innerText=b.phone;
+    r.insertCell(3).innerText=b.service; r.insertCell(4).innerText=b.dest; r.insertCell(5).innerText=b.price;
+    r.insertCell(6).innerHTML=`<a target="_blank" href="https://wa.me/967${b.phone}">إرسال</a>`;
+    r.insertCell(7).innerHTML=`<button onclick="delBooking(${i})">❌</button>`;
+  });
+  document.getElementById('count').innerText=bookings.length;
+}
+function delBooking(i){bookings.splice(i,1);localStorage.setItem('bookings',JSON.stringify(bookings));renderAdmin();}
+renderAdmin();
+</script>
+</body>
+</html>
+
